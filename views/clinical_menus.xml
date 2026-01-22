@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!-- Main Menu -->
+    <menuitem id="menu_clinical_root" name="Clinical" sequence="1"/>
+<!-- Sub Menus -->
+    <menuitem id="menu_clinical_historia_clinica" name="Historia Clinica" parent="menu_clinical_root" sequence="1"/>
+    <menuitem id="menu_clinical_profesional" name="Profesional" parent="menu_clinical_root" sequence="2"/>
+    <menuitem id="menu_clinical_turnos" name="Turnos" parent="menu_clinical_root" sequence="3"/>
+<!-- List of the Sub Menu Pacientes-->
+    <menuitem id="menu_clinical_historia_clinica_pacientes" name="Pacientes" parent="menu_clinical_historia_clinica" action="action_clinical_pacientes" sequence="2"/>
+<!--  List of the Sub Menu Doctores -->
+    <menuitem id="menu_clinical_profesional_profesional" name="Profesional" parent="menu_clinical_profesional" action="action_clinical_profesional" sequence="2"/>
+<!--  List of the Sub Menu Turnoss -->
+    <menuitem id="menu_clinical_turnos_turnos" name="Turnos" parent="menu_clinical_turnos" action="action_clinical_turnos" sequence="2"/>
+</odoo>

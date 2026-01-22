@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <!-- Form view  -->
+    <!-- Form view improved -->
+    <record id="clinical_pacientes_view_form" model="ir.ui.view">
+        <field name="name">clinical.historia.pacientes.view.form</field>
+        <field name="model">historia.clinica.pacientes</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                    <h2>Paciente</h2>
+                        <h1>
+                            <label for="nombre" string="Nombre:" class="o_form_label oe_inline"/> 
+                            <field name="nombre" class="oe_inline"/>
+                            <label for="apellido" string="Apellido:" class="o_form_label oe_inline"/> 
+                            <field name="apellido" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page string="Datos Personales">
+                            <group>
+                                <group string="Identificación">
+                                    <field name="tipo_documento"/>
+                                    <field name="n_documento"/>
+                                    <field name="sexo"/>
+                                    <field name="f_nacimiento"/>
+                                    <field name="edad"/>
+                                </group>
+                                <group string="Domicilio">
+                                    <field name="direccion"/>
+                                    <field name="provincia"/>
+                                    <field name="localidad"/>
+                                    <field name="cp"/>
+                                    <field name="profesion"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Cobertura Médica">
+                            <group>
+                                <group string="Datos de la Cobertura">
+                                    <field name="plan_asegurador" colspan="2"/>
+                                    <field name="plan_nro"/>
+                                    <field name="plan_categ"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Imágenes">
+                            <group>
+                                <group col="2" string="Imágenes">
+                                    <field name="image_1" widget="image" class="oe_avatar"/>
+                                    <field name="image_2" widget="image" class="oe_avatar"/>
+                                    <field name="image_3" widget="image" class="oe_avatar"/>
+                                    <field name="image_4" widget="image" class="oe_avatar"/>
+                                    <field name="image_5" widget="image" class="oe_avatar"/>
+                                    <field name="image_6" widget="image" class="oe_avatar"/>
+                                    <field name="image_7" widget="image" class="oe_avatar"/>
+                                    <field name="image_8" widget="image" class="oe_avatar"/>
+                                    <field name="image_9" widget="image" class="oe_avatar"/>
+                                    <field name="image_10" widget="image" class="oe_avatar"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <!-- Vista Búsqueda para Pacientes -->
+    <record id="view_pacientes_search" model="ir.ui.view">
+        <field name="name">historia.clinica.pacientes.search</field>
+        <field name="model">historia.clinica.pacientes</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Pacientes">
+                <!-- Campos de búsqueda directa -->
+                <field name="nombre" string="Nombre"/>
+                <field name="apellido" string="Apellido"/>
+                <field name="n_documento" string="N° Documento"/>
+                
+                <!-- Filtros comunes -->
+                <filter string="Hombres" name="hombres" domain="[('sexo','=','masculino')]"/>
+                <filter string="Mujeres" name="mujeres" domain="[('sexo','=','femenino')]"/>
+                
+                <separator/>
+                
+                <!-- Filtros por tipo de documento -->
+                <filter string="DNI" name="dni" domain="[('tipo_documento','=','dni')]"/>
+                <filter string="Pasaporte" name="pasaporte" domain="[('tipo_documento','=','pasaporte')]"/>
+                <filter string="Cédula" name="cedula" domain="[('tipo_documento','=','cedula')]"/>
+                
+                <separator/>
+                
+                <!-- Filtro para agrupar -->
+                <group expand="0" string="Agrupar por">
+                    <filter string="Sexo" name="group_by_sexo" context="{'group_by':'sexo'}"/>
+                    <filter string="Tipo Documento" name="group_by_tipo_doc" context="{'group_by':'tipo_documento'}"/>
+                    <filter string="Localidad" name="group_by_localidad" context="{'group_by':'localidad'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+        <!-- List view  -->
+
+    <record id="clinical_pacientes_view_tree" model="ir.ui.view">
+        <field name="name">clinical.historia.pacientes.view.list</field>
+        <field name="model">historia.clinica.pacientes</field>
+        <field name="arch" type="xml">
+            <list string="Pacientes">
+                <field name="nombre"/>
+                <field name="apellido"/>
+                <field name="sexo"/>
+                <field name="tipo_documento"/>
+                <field name="n_documento"/>
+                <field name="f_nacimiento"/>
+                <field name="edad"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Window Action  -->
+    <record id="action_clinical_pacientes" model="ir.actions.act_window">
+        <field name="name">Historia Clinica Pacientes</field>
+        <field name="res_model">historia.clinica.pacientes</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Agregue su primer paciente!</p>
+        </field>
+    </record>
+</odoo>

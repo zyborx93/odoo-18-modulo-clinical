@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_historia_clinica_pacientes,historia.clinica.pacientes,model_historia_clinica_pacientes,base.group_user,1,1,1,1
+access_clinical_profesional,clinical.profesional,model_clinical_profesional,base.group_user,1,1,1,1
+acess_turnos_pacientes,turnos.pacientes,model_turnos_pacientes,base.group_user,1,1,1,1

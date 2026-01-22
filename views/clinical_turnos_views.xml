@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <!-- Form view  -->
+    <record id="clinical_turnos_view_form" model="ir.ui.view">
+        <field name="name">clinical.turnos.view.form</field>
+        <field name="model">turnos.pacientes</field>
+        <field name="arch" type="xml">
+            <form string="Turno">
+                <header>
+                    <button name="action_confirmar_turno" string="Confirmar" type="object" class="oe_highlight" 
+                            invisible="estado != 'programado'"/>
+                    <button name="action_cancelar_turno" string="Cancelar" type="object" class="oe_highlight" 
+                            invisible="estado not in ['confirmado']"/>
+                    <button name="action_completar_turno" string="Completar" type="object" class="oe_highlight" 
+                            invisible="estado not in ['confirmado']"/>
+                    <field name="estado" widget="statusbar" statusbar_visible="programado,confirmado,completado,cancelado" 
+                           class="oe_edit_only"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="profesional_id"/>
+                            <field name="paciente_id"/>
+                            <field name="modalidad"/>
+                            <field name="estado" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="fecha_turno"/>
+                            <field name="duracion_turno"/>
+                            <field name="fecha_fin" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detalles">
+                            <field name="comentario" placeholder="Notas adicionales sobre el turno..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+        <!-- List view  -->
+
+    <record id="clinical_turnos_view_tree" model="ir.ui.view">
+        <field name="name">clinical.turnos.view.list</field>
+        <field name="model">turnos.pacientes</field>
+        <field name="arch" type="xml">
+            <list string="Turnos" sample="1">
+                <field name="fecha_turno" string="Fecha y Hora"/>
+                <field name="paciente_nombre" string="Paciente"/>
+                <field name="profesional_nombre" string="Profesional"/>
+                <field name="modalidad" string="Modalidad"/>
+                <field name="estado" string="Estado"/>
+                <field name="duracion_turno" string="Duración (min)"/>
+            </list>
+        </field>
+    </record>
+
+        <!-- Calendar view  -->
+
+    <record id="clinical_turnos_view_calendar" model="ir.ui.view">
+        <field name="name">clinical.turnos.view.calendar</field>
+        <field name="model">turnos.pacientes</field>
+        <field name="arch" type="xml">
+            <calendar string="Turnos" 
+                      date_start="fecha_turno" 
+                      date_stop="fecha_fin"
+                      color="profesional_id"
+                      mode="week">
+                <field name="name"/>
+                <field name="paciente_nombre"/>
+                <field name="profesional_nombre"/>
+                <field name="modalidad"/>
+                <field name="estado"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista Búsqueda para Turnos -->
+    <record id="view_turnos_search" model="ir.ui.view">
+        <field name="name">turnos.pacientes.search</field>
+        <field name="model">turnos.pacientes</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Turnos">
+                <field name="paciente_id" string="Paciente"/>
+                <field name="profesional_id" string="Profesional"/>
+                <field name="modalidad"/>
+                
+                <!-- Filtros de fecha -->
+                <filter string="Hoy" name="hoy" domain="[('fecha_turno','&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')),('fecha_turno','&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                
+                <filter string="Esta Semana" name="esta_semana" domain="[('fecha_turno','&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')),('fecha_turno','&lt;=', (context_today()+datetime.timedelta(days=7)).strftime('%Y-%m-%d 23:59:59'))]"/>
+                
+                <!-- Filtros de estado con separadores para agrupar lógicamente -->
+                <separator/>
+                
+                <filter string="Pendientes" name="pendientes" domain="[('estado','=','programado')]"/>
+                <filter string="Confirmados" name="confirmados" domain="[('estado','=','confirmado')]"/>
+                <filter string="Cancelados" name="cancelados" domain="[('estado','=','cancelado')]"/>
+                
+                <!-- Agrupar filtros que deben ser AND con los anteriores -->
+                <separator/>
+                
+                <!-- Filtro para mostrar todos los estados (opcional) -->
+                <filter string="Todos los Estados" name="all_states" domain="[]" help="Mostrar todos los estados"/>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Window Action  -->
+    <record id="action_clinical_turnos" model="ir.actions.act_window">
+        <field name="name">Clinical Turnos</field>
+        <field name="res_model">turnos.pacientes</field>
+        <field name="view_mode">calendar,form,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Agregue su primer turno!</p>
+        </field>
+    </record>
+</odoo>

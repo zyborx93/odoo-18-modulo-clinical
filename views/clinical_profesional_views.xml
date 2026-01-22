@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <!-- Form view  -->
+    <record id="clinical_profesional_view_form" model="ir.ui.view">
+        <field name="name">clinical.profesional.view.form</field>
+        <field name="model">clinical.profesional</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                    <h2>Profesional</h2>
+                        <h1>
+                            <label for="nombre" string="Nombre:" class="o_form_label oe_inline"/> 
+                            <field name="nombre" class="oe_inline"/>
+                            <label for="apellido" string="Apellido:" class="o_form_label oe_inline"/> 
+                            <field name="apellido" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page string="Datos Personales">
+                            <group>
+                                <group string="Identificación">
+                                    <field name="tipo_documento"/>
+                                    <field name="n_documento"/>
+                                    <field name="f_nacimiento"/>
+                                    <field name="telefono"/>
+                                </group>
+                                <group string="Domicilio">
+                                    <field name="direccion"/>
+                                    <field name="provincia"/>
+                                    <field name="localidad"/>
+                                    <field name="cp"/>
+                                    <field name="activo"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Profesional">
+                            <group string="Datos de Profesional">
+                                <group>
+                                    <field name="titulo"/>
+                                    <field name="profesional_matricula"/>
+                                    <field name="profesional_numero"/>
+                                    <field name="profesional_provincia"/>
+                                    <field name="especialidad"/>
+                                </group>
+                                <group>
+                                    <field name="servicio"/>
+                                    <field name="sector"/>
+                                    <field name="grupo_liquidacion"/>
+                                </group>
+                                <group>
+                                    <field name="observacion"/>
+                                    <field name="grupo_trabajo"/>
+                                    <field name="atencion_default"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Facturacion">
+                            <group string="Datos de Facturacion">
+                                <group>
+                                    <field name="cuit"/>
+                                    <field name="facturacion_matricula"/>
+                                    <field name="facturacion_nombre"/>
+                                    <field name="id_mercadopago"/>
+                                </group>
+                                <group>
+                                    <field name="iva"/>
+                                    <field name="numero"/>
+                                    <field name="email"/>
+                                    <field name="secret_mercadopago"/>
+                                </group>
+                                <group>
+                                    <field name="ingreso_bruto"/>
+                                    <field name="facturacion_direccion"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Vista Búsqueda para Profesionales -->
+    <record id="view_profesional_search" model="ir.ui.view">
+        <field name="name">clinical.profesional.search</field>
+        <field name="model">clinical.profesional</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Profesionales">
+                <!-- Campos de búsqueda directa -->
+                <field name="nombre" string="Nombre"/>
+                <field name="apellido" string="Apellido"/>
+                <field name="n_documento" string="N° Documento"/>
+                <field name="profesional_matricula" string="Matrícula"/>
+                
+                <!-- Filtros básicos -->
+                <filter string="Activos" name="activos" domain="[('activo','=','si')]"/>
+                <filter string="Inactivos" name="inactivos" domain="[('activo','=','no')]"/>
+                
+                <separator/>
+                
+                <!-- Filtros por especialidad -->
+                <filter string="Por Especialidad" name="por_especialidad" context="{'group_by':'especialidad'}"/>
+                
+                <!-- Filtros por tipo de documento -->
+                <filter string="DNI" name="dni" domain="[('tipo_documento','=','dni')]"/>
+                <filter string="Pasaporte" name="pasaporte" domain="[('tipo_documento','=','pasaporte')]"/>
+                <filter string="Cédula" name="cedula" domain="[('tipo_documento','=','cedula')]"/>
+                
+                <separator/>
+                
+                <!-- Filtros para profesionales -->
+                <filter string="Con MercadoPago" name="con_mercadopago" domain="[('id_mercadopago','!=',False)]"/>
+                <filter string="Por Servicio" name="por_servicio" context="{'group_by':'servicio'}"/>
+                
+                <separator/>
+                
+                <!-- Agrupamientos -->
+                <group expand="0" string="Agrupar por">
+                    <filter string="Especialidad" name="group_by_especialidad" context="{'group_by':'especialidad'}"/>
+                    <filter string="Servicio" name="group_by_servicio" context="{'group_by':'servicio'}"/>
+                    <filter string="Localidad" name="group_by_localidad" context="{'group_by':'localidad'}"/>
+                    <filter string="Estado" name="group_by_activo" context="{'group_by':'activo'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+        <!-- List view  -->
+
+    <record id="clinical_profesional_view_tree" model="ir.ui.view">
+        <field name="name">clinical.profesional.view.list</field>
+        <field name="model">clinical.profesional</field>
+        <field name="arch" type="xml">
+            <list string="Profesionales">
+                <field name="nombre"/>
+                <field name="apellido"/>
+                <field name="tipo_documento"/>
+                <field name="n_documento"/>
+                <field name="telefono"/>
+                <field name="activo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Window Action  -->
+    <record id="action_clinical_profesional" model="ir.actions.act_window">
+        <field name="name">Profesionales Clinical</field>
+        <field name="res_model">clinical.profesional</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_similing_face">Agregue su primer profesional!</p>
+        </field>
+    </record>
+</odoo>
